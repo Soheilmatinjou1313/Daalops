@@ -18,28 +18,30 @@ import {
   Network,
   Globe,
   Cpu,
+  Activity,
+  Sparkles,
 } from "lucide-react";
 
 const features = [
   {
     icon: Zap,
     title: "سرعت و عملکرد بالا",
-    description: "زیرساخت قدرتمند برای اجرای سریع و بدون وقفه پروژه‌های شما.",
+    description: "زیرساخت قدرتمند برای اجرای سریع و روان پروژه‌های شما.",
   },
   {
     icon: ShieldCheck,
     title: "امنیت قابل اعتماد",
-    description: "محافظت از اطلاعات و سرویس‌های شما با زیرساخت امن.",
+    description: "تمرکز بر امنیت اطلاعات و پایداری سرویس‌های شما.",
   },
   {
     icon: Headphones,
     title: "پشتیبانی تخصصی",
-    description: "همراه شما هستیم تا مشکلات فنی را سریع‌تر حل کنیم.",
+    description: "برای انتخاب و مدیریت زیرساخت، همراه شما هستیم.",
   },
   {
     icon: Gauge,
     title: "منابع منعطف",
-    description: "منابع سرور خود را متناسب با نیاز پروژه مدیریت کنید.",
+    description: "متناسب با نیاز پروژه، منابع مناسب را انتخاب کنید.",
   },
 ];
 
@@ -47,20 +49,23 @@ const services = [
   {
     icon: Server,
     title: "سرور مجازی",
-    description: "سرور مجازی قدرتمند با منابع اختصاصی برای پروژه‌های شما.",
+    description: "سرور مجازی برای میزبانی وب‌سایت‌ها، اپلیکیشن‌ها و سرویس‌های آنلاین.",
     tag: "VPS",
+    number: "01",
   },
   {
     icon: Database,
     title: "سرور اختصاصی",
-    description: "قدرت پردازشی و منابع اختصاصی برای کسب‌وکارهای حرفه‌ای.",
-    tag: "Dedicated",
+    description: "منابع سخت‌افزاری اختصاصی برای بارهای کاری و پروژه‌های حرفه‌ای.",
+    tag: "DEDICATED",
+    number: "02",
   },
   {
     icon: Cloud,
     title: "سرور ابری",
-    description: "زیرساخت ابری منعطف و مقیاس‌پذیر برای رشد کسب‌وکار شما.",
-    tag: "Cloud",
+    description: "زیرساخت ابری منعطف برای توسعه و گسترش سرویس‌های دیجیتال.",
+    tag: "CLOUD",
+    number: "03",
   },
 ];
 
@@ -69,33 +74,36 @@ const steps = [
     number: "۰۱",
     icon: ShoppingCart,
     title: "انتخاب سرویس",
-    description: "سرویس متناسب با نیاز و بودجه خود را انتخاب کنید.",
+    description: "سرویس متناسب با نیاز و بودجه پروژه‌تان را انتخاب کنید.",
   },
   {
     number: "۰۲",
     icon: Network,
     title: "ثبت سفارش",
-    description: "مشخصات سرویس را انتخاب کرده و سفارش خود را ثبت کنید.",
+    description: "مشخصات موردنیاز را انتخاب و سفارش خود را ثبت کنید.",
   },
   {
     number: "۰۳",
     icon: Zap,
     title: "شروع فعالیت",
-    description: "سرویس خود را دریافت کنید و پروژه‌تان را راه‌اندازی کنید.",
+    description: "پس از آماده‌سازی سرویس، پروژه خود را راه‌اندازی کنید.",
   },
 ];
 
 function ServerIllustration() {
   return (
-    <div className="server-scene">
-      <div className="scene-glow" />
+    <div className="server-scene" aria-label="تصویر گرافیکی زیرساخت سرور">
+      <div className="scene-grid" />
+      <div className="scene-glow scene-glow-one" />
+      <div className="scene-glow scene-glow-two" />
+      <div className="scene-ring ring-one" />
+      <div className="scene-ring ring-two" />
+      <div className="scene-ring ring-three" />
 
       <div className="floating-cloud">
-        <Cloud size={105} strokeWidth={1.2} />
+        <Cloud size={92} strokeWidth={1.25} />
+        <span className="cloud-core" />
       </div>
-
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
 
       <div className="server-group">
         {[0, 1, 2].map((rack) => (
@@ -104,8 +112,8 @@ function ServerIllustration() {
               <span />
               <span />
               <span />
+              <i>DAALOPS NODE 0{rack + 1}</i>
             </div>
-
             {[0, 1, 2, 3].map((unit) => (
               <div className="server-unit" key={unit}>
                 <div className="unit-lights">
@@ -127,15 +135,15 @@ function ServerIllustration() {
 
       <div className="floating-card card-top">
         <span className="status-dot" />
-        <span>عملکرد پایدار</span>
-        <strong>99.9%</strong>
+        <span>زیرساخت آماده توسعه</span>
+        <strong>LIVE</strong>
       </div>
-
       <div className="floating-card card-bottom">
-        <Gauge size={20} />
-        <span>عملکرد قدرتمند</span>
+        <Activity size={19} />
+        <span>عملکرد زیرساخت</span>
+        <div className="mini-bars"><i /><i /><i /><i /><i /><i /><i /></div>
       </div>
-
+      <div className="floating-chip chip-left"><Sparkles size={14} /> CLOUD SYSTEM</div>
       <div className="scene-floor" />
     </div>
   );
@@ -143,19 +151,15 @@ function ServerIllustration() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <main>
-      {/* NAVBAR */}
       <header className="navbar">
         <div className="container navbar-inner">
           <a href="#home" className="logo" onClick={closeMenu}>
-            <span className="logo-icon">
-              <Cloud size={29} />
-            </span>
-            <span>Daalops</span>
+            <span className="logo-icon"><Cloud size={27} /></span>
+            <span>Daalops<span className="logo-period">.</span></span>
           </a>
 
           <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
@@ -167,8 +171,7 @@ export default function Home() {
           </nav>
 
           <a href="#services" className="nav-button">
-            ورود به پنل کاربری
-            <ArrowLeft size={17} />
+            مشاهده سرویس‌ها <ArrowLeft size={17} />
           </a>
 
           <button
@@ -177,66 +180,57 @@ export default function Home() {
             aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X size={25} /> : <Menu size={25} />}
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
 
-      {/* HERO */}
       <section className="hero container" id="home">
         <div className="hero-content">
           <div className="eyebrow">
-            <span className="eyebrow-icon">
-              <Zap size={14} fill="currentColor" />
-            </span>
-            زیرساختی قدرتمند برای آینده دیجیتال
+            <span className="eyebrow-pulse"><Zap size={13} fill="currentColor" /></span>
+            نسل تازه زیرساخت و میزبانی
           </div>
-
           <h1>
-            قدرت اجرای ایده‌هایتان
+            زیرساختی برای
             <br />
-            با <span>Daalops</span>
+            <span className="gradient-text">فراتر رفتن</span> از محدودیت‌ها
           </h1>
-
           <p className="hero-description">
-            با سرویس‌های میزبانی و سرور دال  اپس، کسب‌وکار
-            خود را با سرعت، امنیت و پایداری بیشتری توسعه دهید.
+            با زیرساخت‌های میزبانی و سرور دالاپس، ایده‌های دیجیتال خود را
+            با آزادی عمل بیشتر توسعه دهید.
           </p>
-
           <div className="hero-actions">
             <a href="#services" className="primary-button">
-              مشاهده سرویس‌ها
-              <ArrowLeft size={19} />
+              کشف سرویس‌ها <ArrowLeft size={18} />
             </a>
-
             <a href="#about" className="secondary-button">
-              بیشتر بدانید
-              <ArrowUpLeft size={18} />
+              آشنایی با دالاپس <ArrowUpLeft size={17} />
             </a>
           </div>
-
           <div className="hero-trust">
-            <span className="trust-dot" />
-            زیرساخت مطمئن برای رشد پروژه‌های شما
+            <span className="trust-line" />
+            <span>زیرساخت مناسب برای قدم بعدی شما</span>
           </div>
         </div>
 
         <div className="hero-visual">
           <ServerIllustration />
         </div>
+
+        <div className="hero-bottom-line">
+          <span>INFRASTRUCTURE</span><span className="hero-bottom-dot" /><span>BUILT FOR WHAT&apos;S NEXT</span>
+        </div>
       </section>
 
-      {/* FEATURES */}
       <section className="features-section container" id="features">
         <div className="features-grid">
-          {features.map((feature) => {
+          {features.map((feature, index) => {
             const Icon = feature.icon;
-
             return (
               <article className="feature-card" key={feature.title}>
-                <div className="feature-icon">
-                  <Icon size={27} />
-                </div>
+                <span className="feature-index">0{index + 1}</span>
+                <div className="feature-icon"><Icon size={25} /></div>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
               </article>
@@ -245,41 +239,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES */}
       <section className="services-section section-padding" id="services">
         <div className="container">
           <div className="section-heading">
-            <span className="section-label">Daalops services</span>
-            <h2>
-              زیرساخت مناسب برای
-              <span> رشد پروژه های شما</span>
-            </h2>
-            <p>
-              مجموعه‌ای از سرویس‌های میزبانی و سرور برای نیازهای
-              مختلف شما.
-            </p>
+            <span className="section-label"><span /> سرویس‌های دالاپس</span>
+            <h2>زیرساخت مناسب برای <span className="gradient-text">رشد شما</span></h2>
+            <p>برای هر مرحله از مسیر توسعه، یک انتخاب متناسب داشته باشید.</p>
           </div>
-
           <div className="service-grid">
             {services.map((service) => {
               const Icon = service.icon;
-
               return (
                 <article className="service-card" key={service.title}>
                   <div className="service-card-top">
-                    <div className="service-icon">
-                      <Icon size={30} />
-                    </div>
-                    <span className="service-tag">{service.tag}</span>
+                    <div className="service-icon"><Icon size={28} /></div>
+                    <span className="service-number">{service.number}</span>
                   </div>
-
+                  <span className="service-tag">{service.tag}</span>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-
                   <a href="#contact" className="service-link">
-                    مشاهده جزئیات
-                    <ArrowLeft size={17} />
+                    جزئیات بیشتر <ArrowLeft size={17} />
                   </a>
+                  <div className="service-card-glow" />
                 </article>
               );
             })}
@@ -287,82 +269,54 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
       <section className="about-section container" id="about">
         <div className="about-visual">
+          <div className="about-orbit orbit-a" />
+          <div className="about-orbit orbit-b" />
           <div className="about-main-card">
             <div className="about-card-header">
-              <span className="status-dot" />
-              زیرساخت دال اپس
+              <span className="status-dot" /> DAALOPS INFRASTRUCTURE
             </div>
-
-            <div className="about-icon">
-              <Cloud size={75} />
-            </div>
-
-            <h3>همه چیز برای یک شروع قدرتمند</h3>
-            <p>زیرساختی متناسب با نیازهای دنیای دیجیتال</p>
-
+            <div className="about-icon"><Cloud size={69} /></div>
+            <h3>مرکز اجرای ایده‌های شما</h3>
+            <p>یک نقطه شروع برای ساختن، توسعه دادن و رشد کردن</p>
             <div className="about-stats">
-              <div>
-                <Server size={21} />
-                <span>سرور</span>
-              </div>
-              <div>
-                <Globe size={21} />
-                <span>شبکه</span>
-              </div>
-              <div>
-                <Cpu size={21} />
-                <span>پردازش</span>
-              </div>
+              <div><Server size={20} /><span>سرور</span></div>
+              <div><Globe size={20} /><span>شبکه</span></div>
+              <div><Cpu size={20} /><span>پردازش</span></div>
             </div>
           </div>
         </div>
-
         <div className="about-content">
-          <span className="section-label">چرا دال اپس؟</span>
-          <h2>
-            بیشتر از یک سرویس،
-            <span> یک زیرساخت مطمئن.</span>
-          </h2>
+          <span className="section-label"><span /> درباره دالاپس</span>
+          <h2>فناوری باید مسیر شما را <span className="gradient-text">هموارتر کند.</span></h2>
           <p>
-            ما در گروه دال تلاش می‌کنیم زیرساختی قابل اعتماد
-            برای میزبانی و اجرای پروژه‌های دیجیتال فراهم کنیم.
-            هدف ما ساده است: کمک به شما برای تمرکز روی رشد
-            کسب‌وکارتان، بدون نگرانی از زیرساخت.
+            دالاپس با تمرکز بر خدمات میزبانی و زیرساخت سرور، تلاش می‌کند
+            ابزارهای لازم برای اجرای پروژه‌های دیجیتال را در اختیار شما قرار دهد.
+            ما می‌خواهیم شما بیشتر روی ساختن تمرکز کنید.
           </p>
-
           <a href="#contact" className="primary-button">
-            ارتباط با ما
-            <ArrowLeft size={18} />
+            با ما در ارتباط باشید <ArrowLeft size={18} />
           </a>
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
       <section className="steps-section section-padding">
         <div className="container">
           <div className="section-heading">
-            <span className="section-label">شروع آسان</span>
-            <h2>
-              فقط در سه مرحله
-              <span> شروع کنید</span>
-            </h2>
-            <p>شروع کار با زیرساخت دال اپس ساده است.</p>
+            <span className="section-label"><span /> شروع مسیر</span>
+            <h2>از ایده تا اجرا، <span className="gradient-text">ساده و روشن</span></h2>
+            <p>مسیر شروع کار با سرویس‌های دالاپس را در سه مرحله ببینید.</p>
           </div>
-
           <div className="steps-grid">
             {steps.map((step) => {
               const Icon = step.icon;
-
               return (
                 <article className="step-card" key={step.number}>
                   <div className="step-top">
                     <span className="step-number">{step.number}</span>
-                    <Icon size={29} />
+                    <div className="step-icon"><Icon size={25} /></div>
                   </div>
-
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </article>
@@ -372,48 +326,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="cta-section container" id="contact">
+        <div className="cta-orb" />
         <div className="cta-content">
-          <span className="section-label">آماده شروع هستید؟</span>
-          <h2>ایده‌هایتان را به واقعیت تبدیل کنید.</h2>
-          <p>
-            با زیرساخت دال اپس، قدم بعدی کسب‌وکارتان را محکم‌تر بردارید.
-          </p>
+          <span className="section-label"><span /> قدم بعدی از اینجا شروع می‌شود</span>
+          <h2>برای ساختن چیزهای بزرگ آماده‌اید؟</h2>
+          <p>با دالاپس، زیرساخت موردنیاز ایده بعدی‌تان را پیدا کنید.</p>
         </div>
-
         <a href="#services" className="primary-button">
-          شروع کنید
-          <ArrowLeft size={19} />
+          انتخاب سرویس <ArrowLeft size={18} />
         </a>
       </section>
 
-      {/* FOOTER */}
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-brand">
             <a href="#home" className="logo">
-              <span className="logo-icon">
-                <Cloud size={27} />
-              </span>
-              <span>Daalops</span>
+              <span className="logo-icon"><Cloud size={25} /></span>
+              <span>Daalops<span className="logo-period">.</span></span>
             </a>
-
-            <p>
-              زیرساختی قدرتمند برای دنیای دیجیتال.
-            </p>
+            <p>زیرساختی برای ایده‌هایی که آینده را می‌سازند.</p>
           </div>
-
           <div className="footer-links">
             <a href="#home">صفحه اصلی</a>
             <a href="#services">سرویس‌ها</a>
             <a href="#about">درباره ما</a>
             <a href="#contact">تماس با ما</a>
           </div>
-
-          <div className="footer-copy">
-            © تمامی حقوق برای شرکت Daalops محفوظ است.
-          </div>
+          <div className="footer-copy">© تمامی حقوق برای Daalops محفوظ است.</div>
         </div>
       </footer>
     </main>
