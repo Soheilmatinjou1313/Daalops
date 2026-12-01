@@ -202,10 +202,10 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a href="#services" className="primary-button">
-              کشف سرویس‌ها <ArrowLeft size={18} />
+               سرویس‌ها <ArrowLeft size={18} />
             </a>
             <a href="#about" className="secondary-button">
-              آشنایی با دالاپس <ArrowUpLeft size={17} />
+              آشنایی با دال اپس <ArrowUpLeft size={17} />
             </a>
           </div>
           <div className="hero-trust">
@@ -242,7 +242,7 @@ export default function Home() {
       <section className="services-section section-padding" id="services">
         <div className="container">
           <div className="section-heading">
-            <span className="section-label"><span /> سرویس‌های دالاپس</span>
+            <span className="section-label"><span /> Daalops sevices </span>
             <h2>زیرساخت مناسب برای <span className="gradient-text">رشد شما</span></h2>
             <p>برای هر مرحله از مسیر توسعه، یک انتخاب متناسب داشته باشید.</p>
           </div>
