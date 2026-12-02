@@ -1,5 +1,5 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -21,7 +21,7 @@ body {
     radial-gradient(ellipse at 50% -20%, rgba(27, 94, 190, .16), transparent 48%),
     var(--background);
   color: var(--text);
-  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-family: "Estedad", sans-serif;
   overflow-x: hidden;
 }
 body::before {

@@ -62,9 +62,9 @@ const services = [
   },
   {
     icon: Cloud,
-    title: "سرور ابری",
-    description: "زیرساخت ابری منعطف برای توسعه و گسترش سرویس‌های دیجیتال.",
-    tag: "CLOUD",
+    title: "هاست",
+    description: "فضایی مطمئن برای میزبانی وب‌سایت و اپلیکیشن شما.",
+    tag: "host",
     number: "03",
   },
 ];
