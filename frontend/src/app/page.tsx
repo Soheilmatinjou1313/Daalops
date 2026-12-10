@@ -1,8 +1,10 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
+  UserRound,
   ArrowLeft,
   ArrowUpLeft,
   Cloud,
@@ -164,14 +166,14 @@ export default function Home() {
 
           <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
             <a href="#home" onClick={closeMenu}>صفحه اصلی</a>
-            <a href="#services" onClick={closeMenu}>سرویس‌ها</a>
+            <Link href="/services" onClick={closeMenu}>سرویس‌ها</Link>            
             <a href="#features" onClick={closeMenu}>ویژگی‌ها</a>
             <a href="#about" onClick={closeMenu}>درباره ما</a>
             <a href="#contact" onClick={closeMenu}>تماس با ما</a>
           </nav>
 
-          <a href="#services" className="nav-button">
-            مشاهده سرویس‌ها <ArrowLeft size={17} />
+          <a href="/login" className="nav-button">
+            ورود و ثبت نام <ArrowLeft size={17} />
           </a>
 
           <button

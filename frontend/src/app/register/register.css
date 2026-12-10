@@ -1,0 +1,268 @@
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    direction: rtl;
+    color: #f5f8ff;
+  
+    background: radial-gradient(
+      ellipse at center,
+      #142949,
+      #070d1b 70%
+    );
+  }
+  
+  /* Register Card */
+  
+  .register-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    box-sizing: border-box;
+    border: 1px solid #25334b;
+    border-radius: 24px;
+  
+    background: linear-gradient(
+      145deg,
+      #12213a,
+      #0d172a
+    );
+  
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Logo */
+  
+  .register-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    direction: ltr;
+    margin-bottom: 25px;
+    font-size: 30px;
+    font-weight: 900;
+    color: #f5f8ff;
+    text-decoration: none;
+  }
+  
+  .register-logo svg {
+    color: #35d8ff;
+    filter: drop-shadow(0 0 12px #35d8ff);
+  }
+  
+  .register-logo span span {
+    color: #ffc928;
+  }
+  
+  /* Title */
+  
+  .register-card h1 {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 900;
+  }
+  
+  .register-description {
+    text-align: center;
+    color: #9baac2;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+  }
+  
+  /* Form */
+  
+  .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .register-form label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  /* First Name and Last Name */
+  
+  .register-name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  
+  /* Inputs */
+  
+  .register-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    margin-bottom: 6px;
+    border: 1px solid #25334b;
+    border-radius: 10px;
+    background: #070d1b;
+    color: #9baac2;
+    transition: 0.25s;
+  }
+  
+  .register-input-group:focus-within {
+    border-color: #35d8ff;
+    box-shadow: 0 0 14px rgba(53, 216, 255, 0.1);
+  }
+  
+  .register-input-group svg {
+    flex-shrink: 0;
+  }
+  
+  .register-input-group input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f5f8ff;
+    font: inherit;
+    font-size: 12px;
+  }
+  
+  .register-input-group input::placeholder {
+    color: #9baac2;
+    opacity: 0.7;
+  }
+  
+  /* Password Visibility */
+  
+  .register-eye-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #9baac2;
+    cursor: pointer;
+  }
+  
+  .register-eye-button:hover {
+    color: #35d8ff;
+  }
+  
+  /* Register Button */
+  
+  .register-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+  
+    background: linear-gradient(
+      110deg,
+      #ffdc66,
+      #ffc928
+    );
+  
+    color: #08111e;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  
+  .register-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 201, 40, 0.25);
+  }
+  
+  /* Validation Message */
+  
+  .register-message {
+    color: #ffc928;
+    text-align: center;
+    font-size: 12px;
+    line-height: 2;
+  }
+  
+  /* Login Link */
+  
+  .register-login-link {
+    text-align: center;
+    color: #9baac2;
+    font-size: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #25334b;
+  }
+  
+  .register-login-link a {
+    color: #35d8ff;
+    font-weight: 700;
+  }
+  
+  .register-login-link a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Homepage Link */
+  
+  .register-back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #9baac2;
+    font-size: 11px;
+    text-decoration: none;
+  }
+  
+  .register-back-link:hover {
+    color: #35d8ff;
+  }
+  
+  /* Keyboard Focus */
+  
+  .register-eye-button:focus-visible,
+  .register-button:focus-visible,
+  .register-logo:focus-visible,
+  .register-login-link a:focus-visible,
+  .register-back-link:focus-visible {
+    outline: 2px solid #35d8ff;
+    outline-offset: 4px;
+  }
+  
+  /* Mobile Responsive */
+  
+  @media (max-width: 480px) {
+    .register-page {
+      padding: 20px 16px;
+    }
+  
+    .register-card {
+      padding: 26px 20px;
+    }
+  
+    .register-card h1 {
+      font-size: 23px;
+    }
+  
+    .register-name-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  
