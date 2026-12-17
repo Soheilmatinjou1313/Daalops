@@ -31,9 +31,26 @@ jobs:
 
       - name: Test database connection
         run: |
-          docker compose exec -T postgres \
-            psql -U daalops -d daalops -c "SELECT 1;"
+          docker compose exec -T postgres psql -U daalops -d daalops -v ON_ERROR_STOP=1 -c "SELECT 1;"
+
+      - name: Test create table
+        run: |
+          docker compose exec -T postgres psql -U daalops -d daalops -v ON_ERROR_STOP=1 -c "CREATE TABLE test_users (id SERIAL PRIMARY KEY, name VARCHAR(100), email VARCHAR(100));"
+
+      - name: Test insert data
+        run: |
+          docker compose exec -T postgres psql -U daalops -d daalops -v ON_ERROR_STOP=1 -c "INSERT INTO test_users (name, email) VALUES ('Soheil', 'test@example.com');"
+
+      - name: Test read data
+        run: |
+          result=$(docker compose exec -T postgres psql -U daalops -d daalops -At -c "SELECT name FROM test_users WHERE email='test@example.com';")
+          echo "$result"
+          test "$result" = "Soheil"
+
+      - name: Show database logs
+        if: failure()
+        run: docker compose logs
 
       - name: Stop containers
         if: always()
-        run: docker compose down
+        run: docker compose down -v
