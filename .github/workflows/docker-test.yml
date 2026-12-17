@@ -10,15 +10,30 @@ permissions:
   contents: read
 
 jobs:
-  docker-test:
+  database-test:
     runs-on: ubuntu-latest
 
+    env:
+      DB_PASSWORD: ci_test_password
+
     steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
       - name: Check Docker
         run: docker --version
 
-      - name: Check Docker Compose
-        run: docker compose version
+      - name: Start PostgreSQL
+        run: docker compose up -d --wait
 
-      - name: Test Docker Container
-        run: docker run --rm hello-world
+      - name: Check containers
+        run: docker compose ps
+
+      - name: Test database connection
+        run: |
+          docker compose exec -T postgres \
+            psql -U daalops -d daalops -c "SELECT 1;"
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
