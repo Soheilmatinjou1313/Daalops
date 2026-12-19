@@ -1,0 +1,18 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: daalops-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: daalops
+      POSTGRES_USER: daalops
+      POSTGRES_PASSWORD: daalops_dev_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  
