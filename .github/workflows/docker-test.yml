@@ -13,12 +13,22 @@ jobs:
   database-test:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: backend
+
     env:
       DB_PASSWORD: ci_test_password
 
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
 
       - name: Check Docker
         run: docker --version
@@ -47,6 +57,9 @@ jobs:
           echo "$result"
           test "$result" = "Soheil"
 
+      - name: Run backend tests
+        run: bash ./gradlew test --no-daemon
+
       - name: Show database logs
         if: failure()
         run: docker compose logs
@@ -54,12 +67,3 @@ jobs:
       - name: Stop containers
         if: always()
         run: docker compose down -v
-
-              - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Run backend tests
-        run: bash ./gradlew test --no-daemon
