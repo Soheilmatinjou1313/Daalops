@@ -54,3 +54,12 @@ jobs:
       - name: Stop containers
         if: always()
         run: docker compose down -v
+
+              - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Run backend tests
+        run: bash ./gradlew test --no-daemon
