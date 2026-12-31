@@ -6,3 +6,18 @@ spring:
     url: jdbc:postgresql://localhost:5432/daalops
     username: daalops
     password: ${DB_PASSWORD}
+
+  flyway:
+    enabled: true
+    create-schemas: true
+    default-schema: auth
+    schemas:
+      - auth
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: auth
